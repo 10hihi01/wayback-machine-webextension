@@ -109,8 +109,15 @@ label[for=tagcloud] {
 
 /* tooltips */
 
+.setting-switch {
+    position: relative;
+}
+
+/* 详情按钮固定靠右，不随标题长度浮动 */
 .btn-docs {
-    float: right;
+    position: absolute;
+    top: 6px;
+    right: 5px;
     width: 16px;
     height: 16px;
     border: 1px solid #888;
