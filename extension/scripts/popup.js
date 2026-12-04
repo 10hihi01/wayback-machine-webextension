@@ -862,6 +862,8 @@ function setupSaveListener() {
       $('#save-progress-bar').hide()
       $('#spn-front-label').text('保存失败')
       $('#spn-btn').attr('title', message.error)
+      // showSaving() 解绑了点击事件，失败后重新绑定，不必关掉弹窗才能重试
+      $('#spn-btn').off('click').on('click', doSaveNow)
       enableAfterSaving()
       spnSystemStatus()
     } else if ((message.message === 'resource_list_show')) {

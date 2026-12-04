@@ -61,7 +61,7 @@ function getArticles(url) {
       }
     } else {
       $('#RecommendationTray').css({ 'grid-template-columns': 'none' }).append(
-        $('<p>').text('No Related Clips Found...').css({ 'margin': 'auto' })
+        $('<p>').text('没有找到相关片段…').css({ 'margin': 'auto' })
       )
     }
   })

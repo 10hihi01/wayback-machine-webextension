@@ -76,7 +76,7 @@ function showError(text = null) {
   $('.loader').hide()
   $('#resource-list-container').hide()
   $('#counter-container').hide()
-  $('#status-title').text('Error')
+  $('#status-title').text('错误')
   if (text !== null) {
     $('#message').text(text)
     $('#message').show()
