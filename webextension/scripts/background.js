@@ -248,7 +248,7 @@ async function statusFailed(atab, pageUrl, silent, data, err) {
     }, checkLastError)
   }
   if (data?.message) {
-    const failMsg = localizeServiceMessage(data.message) || '保存失败，请稍后重试。'
+    const failMsg = localizeServiceMessage(data.message, data.status_ext) || '保存失败，请稍后重试。'
     chrome.runtime.sendMessage({
       message: 'save_error',
       error: failMsg,

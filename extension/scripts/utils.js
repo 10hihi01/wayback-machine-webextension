@@ -714,21 +714,58 @@ function alertMsg(msg) {
 }
 
 // 存档服务返回的英文提示转换为中文，未知提示返回空字符串。
-function localizeServiceMessage(msg) {
+// SPN2 状态接口的 status_ext 错误码，取自官方 SPN2 API 文档的错误码表。
+const serviceErrorCodes = {
+  'error:bad-gateway': '目标网站返回 502（错误的网关）。',
+  'error:bad-request': '请求格式有误，存档服务无法理解。',
+  'error:bandwidth-limit-exceeded': '目标网站超出带宽限制（509）。',
+  'error:blocked': '目标网站屏蔽了存档服务（999）。',
+  'error:blocked-client-ip': '当前网络出口被存档服务拒绝。',
+  'error:blocked-url': '该 URL 在存档服务的屏蔽名单中。',
+  'error:browsing-timeout': '抓取超时，目标页面没有及时响应。',
+  'error:capture-location-error': '存档服务内部错误：找不到抓取结果。',
+  'error:http-version-not-supported': '目标网站不支持该 HTTP 版本（505）。',
+  'error:internal-server-error': '存档服务内部错误，请稍后重试。',
+  'error:invalid-url-syntax': 'URL 格式无效。',
+  'error:invalid-server-response': '目标网站返回了无效响应。',
+  'error:invalid-host-resolution': '无法解析目标网站的域名。',
+  'error:job-failed': '抓取失败，请稍后重试。',
+  'error:method-not-allowed': '目标网站不允许该请求方法（405）。',
+  'error:network-authentication-required': '目标网站需要网络认证（511）。',
+  'error:no-browsers-available': '存档服务暂时没有可用的浏览器，请稍后重试。',
+  'error:not-implemented': '目标网站不支持该请求方法（501）。',
+  'error:protocol-error': '与目标网站的连接中断。',
+  'error:soft-time-limit-exceeded': '抓取超过 45 秒限制被终止。',
+  'error:too-many-daily-captures': '该 URL 今天已被抓取 10 次，无法继续。',
+  'error:too-many-redirects': '重定向次数过多（超过 3 次）。',
+  'error:too-many-requests': '目标网站请求过多（429），请稍后重试。'
+}
+
+// 把存档服务返回的英文提示转换为中文，无法识别时返回空字符串。
+// 依据：官方 SPN2 API 文档的错误码表，以及实际请求 web.archive.org 得到的响应。
+function localizeServiceMessage(msg, statusExt) {
+  if (statusExt && serviceErrorCodes[statusExt]) { return serviceErrorCodes[statusExt] }
   if (!msg) { return '' }
   const text = String(msg)
+  // 文档示例：Your capture will begin in 12s. （SPN2 排队延迟）
+  const delayMatch = text.match(/your capture will begin in (\d+)\s*s/i)
+  if (delayMatch) { return '抓取将在 ' + delayMatch[1] + ' 秒后开始。' }
   const rules = [
+    // 实测：GET /save/status/* 未登录时返回 401
+    [/you need to be logged in/i, '需要登录 Internet Archive 才能使用保存功能。'],
+    // 实测：POST /save/ 出错时返回 503 离线页
+    [/temporarily offline|services are temporarily offline/i, 'Internet Archive 服务暂时离线。'],
     [/same snapshot/i, '该时间范围内已有相同快照。'],
     [/capture will start/i, '抓取即将开始，请稍候。'],
-    [/please try again/i, '请重试。'],
-    [/too many|rate limit|limit exceeded/i, '操作过于频繁或已达使用上限，请稍后重试。'],
-    [/not available|unavailable|service.*down/i, '存档服务暂不可用，请稍后重试。'],
-    [/timed? ?out|timeout/i, '请求超时，请重试。'],
-    [/invalid.*url|url.*invalid|url.*not valid/i, 'URL 无效。'],
-    [/log ?in|authentication|unauthorized|not logged/i, '需要登录 Internet Archive。'],
-    [/excluded/i, '该 URL 已被排除。'],
-    [/not found|404/i, '未找到存档。'],
-    [/blocked|forbidden/i, '请求被拒绝。']
+    [/live page is not available/i, '目标网页当前无法访问。'],
+    [/servers are temporarily overloaded/i, '存档服务器暂时繁忙，抓取可能延迟。'],
+    [/concurrent active capture sessions/i, '已达同时抓取数量上限，请等待现有任务完成。'],
+    [/has been captured 10 times today/i, '该 URL 今天已被抓取 10 次。'],
+    [/too many requests|\(429\)|status=429/i, '目标网站请求过多（429），请稍后重试。'],
+    [/status=403/i, '目标网站拒绝访问（403）。'],
+    [/status=404/i, '目标网站返回 404，页面不存在。'],
+    [/timed? ?out/i, '请求超时，请重试。'],
+    [/invalid.*url|url.*invalid|url syntax/i, 'URL 格式无效。']
   ]
   for (const [re, zh] of rules) {
     if (re.test(text)) { return zh }
