@@ -144,11 +144,8 @@ function doSaveNow() {
       atab: activeTab
     }, checkLastError)
 
-    // animate SPN button only if logged in
-    checkAuthentication((result) => {
-      checkLastError()
-      if (result && result.auth_check) { showSaving() }
-    })
+    // 点击后立即进入存档状态，避免等待鉴权请求期间按钮毫无反应
+    showSaving()
   }
 }
 
@@ -818,8 +815,8 @@ function showSaving(count) {
   disableWhileSaving()
   const text = $('#spn-front-label').text()
   if (count) {
-    $('#spn-front-label').text(`Archiving URL... ${count}`)
-  } else if (!text.startsWith('Archiving')) {
+    $('#spn-front-label').text(`正在存档 URL… ${count}`)
+  } else if (!text.startsWith('正在存档')) {
     // only set if not already set so as to not replace archive count
     $('#spn-front-label').text('正在存档 URL…')
   }
