@@ -734,8 +734,9 @@ function attachTooltip (anchor, tooltip, pos = 'right', time = 200) {
     'title': tooltip
   })
   .tooltip({
-    // animated option removed in Bootstrap 5, but jQuery plugin API should handle it
-    placement: `${pos} auto`,
+    // Bootstrap 5 只接受单个方向，"top auto" 这种 Bootstrap 4 写法会让定位失败并停在左上角
+    placement: pos,
+    fallbackPlacements: ['top', 'bottom', 'right', 'left'].filter((p) => p !== pos),
     html: true,
     trigger: 'manual'
   })

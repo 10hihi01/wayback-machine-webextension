@@ -93,6 +93,12 @@ function setupProxySetting() {
   $('#proxy-setting').change((e) => {
     enableProxyFields($(e.target).prop('checked'))
   })
+  // 点击设置项其它位置也能切换开关，但点击输入框内不切换。
+  $('#proxy-setting-box').on('click', (e) => {
+    if ($(e.target).is('input, label, a, button')) { return }
+    const checkbox = $('#proxy-setting')
+    checkbox.prop('checked', !checkbox.prop('checked')).trigger('change')
+  })
 }
 
 function enableProxyFields(flag) {
@@ -257,6 +263,8 @@ function setupHelpDocs() {
     'wiki-setting': '检查维基百科条目中引用的 Internet Archive 图书与学术论文。',
     'amazon-setting': '检查亚马逊图书是否在 Internet Archive 中有可借阅版本。',
     'tvnews-setting': '访问选定的新闻网站时自动检查相关电视新闻片段。',
+    // 代理
+    'proxy-setting': '开启后浏览器流量会经下方填写的 HTTP 代理转发（localhost 和 127.0.0.1 除外），关闭后恢复系统代理设置。',
     // general tab
     'auto-archive-setting': '对尚未存档到 Wayback Machine 的 URL 进行存档。',
     'auto-bookmark-setting': '收藏网站时进行存档（排除的 URL 除外）。',
@@ -270,7 +278,7 @@ function setupHelpDocs() {
     let docFor = $(labels[i]).attr('for')
     if (docs[docFor]) {
       let tt = $('<div>').append($('<p>').text(docs[docFor]).attr({ 'class': 'setting-tip' }))[0].outerHTML
-      let docBtn = $('<button>').addClass('btn-docs').text('?')
+      let docBtn = $('<button>').addClass('btn-docs').text('i')
       $(labels[i]).append(attachTooltip(docBtn, tt, 'top'))
     }
   }
