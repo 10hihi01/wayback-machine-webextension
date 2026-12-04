@@ -86,7 +86,7 @@ function savePageNow(atab, pageUrl, silent = false, options = {}, loggedInFlag =
     .then(response => (loggedInFlag ? response.json() : response.text()))
     .then(async (data) => {
       // get response info
-      const errMsg = (loggedInFlag && data?.message) || 'Please Try Again'
+      const errMsg = (loggedInFlag && data?.message) || '请重试'
       const jobId = loggedInFlag ? data.job_id : extractJobIdFromHTML(data)
       // notifications depending on status
       if (jobId) {
@@ -96,7 +96,7 @@ function savePageNow(atab, pageUrl, silent = false, options = {}, loggedInFlag =
           if (!silent) { notifyMsg(errMsg) }
         }
         else if (errMsg.includes('capture will start')) {
-          chrome.runtime.sendMessage({ message: 'slow_archive_msg', error: 'Processing', url: pageUrl, atab }, checkLastError)
+          chrome.runtime.sendMessage({ message: 'slow_archive_msg', error: '处理中', url: pageUrl, atab }, checkLastError)
           if (!silent) { notifyMsg(errMsg) }
         } else {
           // update UI
@@ -105,7 +105,7 @@ function savePageNow(atab, pageUrl, silent = false, options = {}, loggedInFlag =
           chrome.runtime.sendMessage({ message: 'save_start', atab, url: pageUrl }, checkLastError)
           // show resources during save
           if (!silent) {
-            notifyMsg('Saving ' + pageUrl)
+            notifyMsg('正在保存 ' + pageUrl)
             chrome.storage.local.get(['resource_list_setting'], (settings) => {
               if (settings?.resource_list_setting) {
                 const resource_list_url = chrome.runtime.getURL('resource-list.html') + '?url=' + pageUrl + '&job_id=' + jobId + '#not_refreshed'
@@ -120,13 +120,13 @@ function savePageNow(atab, pageUrl, silent = false, options = {}, loggedInFlag =
       } else {
         // missing jobId error
         chrome.runtime.sendMessage({ message: 'save_error', error: errMsg, url: pageUrl, atab }, checkLastError)
-        if (!silent) { notifyMsg('Error: ' + errMsg) }
+        if (!silent) { notifyMsg('错误：' + errMsg) }
       }
     })
     .catch((err) => {
       // http error
       console.log(err)
-      chrome.runtime.sendMessage({ message: 'save_error', error: 'Save Error', url: pageUrl, atab }, checkLastError)
+      chrome.runtime.sendMessage({ message: 'save_error', error: '保存错误', url: pageUrl, atab }, checkLastError)
     })
 }
 
@@ -215,7 +215,7 @@ async function statusSuccess(atab, pageUrl, silent, data) {
     // since not silent, saves to My Web Archive only if SPN explicitly clicked and turned on
     checkSaveToMyWebArchive(pageUrl, data.timestamp)
     // replace message if present in result
-    let msg = 'Successfully saved! Click to view snapshot.'
+    let msg = '保存成功！点击查看快照。'
     if (data?.message?.length > 0) {
       msg = data.message
     }
@@ -256,7 +256,7 @@ async function statusFailed(atab, pageUrl, silent, data, err) {
     }, checkLastError)
     // notify
     if (!silent) {
-      notifyMsg('Error: ' + data.message, (notificationId) => {
+      notifyMsg('错误：' + data.message, (notificationId) => {
         chrome?.notifications?.onClicked.addListener((newNotificationId) => {
           if (notificationId === newNotificationId) {
             openByWindowSetting('https://archive.org/account/login')
@@ -535,11 +535,11 @@ function checkSaveToMyWebArchive(url, timestamp) {
       .then(response => response.json())
       .then(data => {
         if (!data?.success) {
-          console.log('Save to My Web Archive FAILED: ', data.error)
+          console.log('保存到我的网络存档失败：', data.error)
         }
       })
       .catch(error => {
-        console.log('Save to My Web Archive FAILED: ', error)
+        console.log('保存到我的网络存档失败：', error)
       })
     }
   })
@@ -1229,7 +1229,7 @@ chrome.contextMenus.onClicked.addListener((click) => {
         }
         openByWindowSetting(wayback_url + page_url)
       } else {
-        alertMsg('URL not supported.')
+        alertMsg('不支持该 URL。')
       }
     })
   } else if (click.menuItemId === 'welcome') {

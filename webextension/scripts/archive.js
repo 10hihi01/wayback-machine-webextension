@@ -5,30 +5,30 @@ let gCloseClicked = false
 let gArchiveClicked = false
 let gShadowRoot
 const ERROR_CODE_DIC = {
-  400: 'Bad Request',
-  401: 'Unauthorized',
-  403: 'Forbidden',
-  404: 'Not Found',
-  405: 'Method Not Allowed',
-  406: 'Not Acceptable',
-  407: 'Proxy Auth Required',
-  408: 'Request Timeout',
-  410: 'Page Gone',
-  429: 'Too Many Requests',
-  451: 'Unavailable',
-  500: 'Internal Server Error',
-  502: 'Bad Gateway',
-  503: 'Service Unavailable',
-  504: 'Gateway Timeout',
-  509: 'Bandwidth Limit Exceeded',
-  520: 'Unknown Error',
-  521: 'Server Is Down',
-  522: 'Connection Timed Out',
-  523: 'Unreachable Origin',
-  524: 'Timout Occurred',
-  525: 'SSL Handshake Failed',
-  526: 'Invalid SSL Certificate',
-  999: 'Server Not Found'
+  400: '错误请求',
+  401: '未授权',
+  403: '禁止访问',
+  404: '未找到',
+  405: '方法不允许',
+  406: '不可接受',
+  407: '需要代理认证',
+  408: '请求超时',
+  410: '页面已不存在',
+  429: '请求过多',
+  451: '不可用',
+  500: '服务器内部错误',
+  502: '网关错误',
+  503: '服务不可用',
+  504: '网关超时',
+  509: '超出带宽限制',
+  520: '未知错误',
+  521: '服务器已宕机',
+  522: '连接超时',
+  523: '无法访问源站',
+  524: '发生超时',
+  525: 'SSL 握手失败',
+  526: 'SSL 证书无效',
+  999: '服务器未找到'
 }
 
 // appending css to the popup
@@ -39,7 +39,7 @@ function appendStyle() {
 
 // appending the actual dom of popup
 function appendHTML(url, code) {
-  const title = ((code < 999) ? code + ' ' : '') + (ERROR_CODE_DIC[code] || 'Error')
+  const title = ((code < 999) ? code + ' ' : '') + (ERROR_CODE_DIC[code] || '错误')
   const close = chrome.runtime.getURL('images/close.svg')
   const logo = chrome.runtime.getURL('images/wayback-light.png')
   return `

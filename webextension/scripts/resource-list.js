@@ -6,15 +6,15 @@ $(function() {
   if (document.location.hash === '#not_refreshed') {
     showResourceData(url_name)
   } else {
-    showError('Looks like you have reloaded the page. Please close and try again!')
+    showError('页面似乎已刷新，请关闭后重试！')
   }
 })
 
 function showResourceData(url_name) {
   const status_list = {
-    pending: 'Processing...',
-    success: 'Save Successful.',
-    error: 'An Error Occurred. Please Try Again.'
+    pending: '处理中…',
+    success: '保存成功。',
+    error: '发生错误，请重试。'
   }
   let vdata = {}
   let status = 'start'
@@ -52,10 +52,10 @@ function showResourceData(url_name) {
           $('.loader').hide()
           new_resource_length = vdata.resources.length
           $('#spn-elements-counter').text(new_resource_length)
-          $('#status-title').text('Done.')
+          $('#status-title').text('完成。')
           document.location.hash = '#refreshed'
           let snapshot_url = 'https://web.archive.org/web/' + vdata.timestamp + '/' + vdata.original_url
-          $('#snapshot-url').text('Click to view snapshot').attr('href', snapshot_url).show()
+          $('#snapshot-url').text('点击查看快照').attr('href', snapshot_url).show()
           $('#snapshot-url').click(function(e) {
             // forces open in new window in Safari
             e.preventDefault()

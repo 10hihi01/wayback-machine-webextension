@@ -627,7 +627,7 @@ function isUrlInList(url, patterns) {
  * @return {string}
  */
 function getErrorMessage(req) {
-  return 'The requested service ' + req.url + ' failed: ' + req.status + ', ' + req.statusText
+  return '请求的服务 ' + req.url + ' 失败：' + req.status + ', ' + req.statusText
 }
 
 function getUrlByParameter(name) {
@@ -773,32 +773,32 @@ function setupContextMenus(enabled) {
     if (enabled) {
       chrome.contextMenus.create({
         'id': 'save',
-        'title': 'Save Page Now',
+        'title': '立即保存页面',
         'contexts': ['page', 'frame', 'link'],
         'documentUrlPatterns': ['*://*/*', 'ftp://*/*']
       }, checkLastError)
       chrome.contextMenus.create({
         'id': 'first',
-        'title': 'Oldest Version',
+        'title': '最早版本',
         'contexts': ['page', 'frame', 'link'],
         'documentUrlPatterns': ['*://*/*', 'ftp://*/*']
       }, checkLastError)
       chrome.contextMenus.create({
         'id': 'recent',
-        'title': 'Newest Version',
+        'title': '最新版本',
         'contexts': ['page', 'frame', 'link'],
         'documentUrlPatterns': ['*://*/*', 'ftp://*/*']
       }, checkLastError)
       chrome.contextMenus.create({
         'id': 'all',
-        'title': 'All Versions',
+        'title': '所有版本',
         'contexts': ['page', 'frame', 'link'],
         'documentUrlPatterns': ['*://*/*', 'ftp://*/*']
       }, checkLastError)
     } else {
       chrome.contextMenus.create({
         'id': 'welcome',
-        'title': 'Welcome to the Wayback Machine',
+        'title': '欢迎使用 Wayback Machine',
         'contexts': ['page', 'frame', 'link'],
         'documentUrlPatterns': ['*://*/*', 'ftp://*/*']
       }, checkLastError)

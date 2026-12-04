@@ -146,7 +146,7 @@
         <p class="wm1996-tooltip-author">${metadata.author}</p>
       </div>
       <div class="wm1996-tooltip-details">` +
-        (metadata.image ? `<div class="wm1996-book-outer"><img class="wm1996-book-img" src="${metadata.image}" alt="Read Book"></div>` : '') +
+        (metadata.image ? `<div class="wm1996-book-outer"><img class="wm1996-book-img" src="${metadata.image}" alt="阅读图书"></div>` : '') +
         `<button class="wm1996-btn wm1996-btn-auto wm1996-btn-blue">Read Book</button>
       </div>
     </a>`
@@ -154,13 +154,13 @@
 
   function createDonateAnchor(isbn) {
     return `<a class="wm1996-archive-btn" target="_blank" href="https://archive.org/donate">
-      <img src="${chrome.runtime.getURL('images/wiki-archive-icon.png')}" alt="Donate">
+      <img src="${chrome.runtime.getURL('images/wiki-archive-icon.png')}" alt="捐赠">
     </a>`
   }
 
   function createArchiveAnchor(id) {
     return `<a class="wm1996-archive-btn" target="_blank" href="https://archive.org/details/${id}">
-      <img src="${chrome.runtime.getURL('images/wiki-archive-icon.png')}" alt="Read Book">
+      <img src="${chrome.runtime.getURL('images/wiki-archive-icon.png')}" alt="阅读图书">
     </a>`
   }
 

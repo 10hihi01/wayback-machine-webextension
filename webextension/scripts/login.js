@@ -31,21 +31,21 @@ function doLogin(e) {
   let email = $('#email-input').val()
   let password = $('#password-input').val()
   if (email.length === 0) {
-    $('#login-message').show().text('Please type an email')
+    $('#login-message').show().text('请输入邮箱')
     return
   }
   if (password.length === 0) {
-    $('#login-message').show().text('Please type a password')
+    $('#login-message').show().text('请输入密码')
     return
   }
-  $('#login-btn').val('Please Wait...')
+  $('#login-btn').val('请稍候…')
   // need to set test-cookie for login API to return json instead of html
   chrome.cookies.set({ url: 'https://archive.org', name: 'test-cookie', value: '1' }, (cookie) => {
     if (!cookie) {
       // failed to set cookie
-      console.log("Cookie access is blocked. Please check cookie settings.")
-      console.log("This could happen if 'privacy.firstparty.isolate' is set to true.")
-      $('#login-message').show().text("Please Enable Cookies")
+      console.log("Cookie 访问被阻止，请检查 Cookie 设置。")
+      console.log("当 privacy.firstparty.isolate 设为 true 时可能出现此问题。")
+      $('#login-message').show().text("请启用 Cookie")
       $('#login-btn').val('Login')
     }
     else {
@@ -76,14 +76,14 @@ function doLoginAPI(email, password) {
       $('#login-btn').val('Login')
       if (res.success === false) {
         // login failed
-        $('#login-message').show().text('Incorrect Email or Password')
+        $('#login-message').show().text('邮箱或密码不正确')
       } else {
         // this will check that we have cookie access
         checkAuthentication((result) => {
           checkLastError()
           if (result && result.auth_check) {
             // login success
-            $('#login-message').show().addClass('login-success').text('Success')
+            $('#login-message').show().addClass('login-success').text('成功')
             loginSuccess()
             setTimeout(() => {
               $('#login-page').hide()
@@ -95,8 +95,8 @@ function doLoginAPI(email, password) {
             $('#password-input').val('')
           } else {
             // failed cookie access check
-            console.log("Cookie access is blocked. Please check cookie settings.")
-            $('#login-message').show().text("Please Enable Cookies")
+            console.log("Cookie 访问被阻止，请检查 Cookie 设置。")
+            $('#login-message').show().text("请启用 Cookie")
             $('#login-btn').val('Login')
           }
         })
@@ -104,7 +104,7 @@ function doLoginAPI(email, password) {
     })
     .catch((e) => {
       console.log(e)
-      $('#login-message').show().text('Login Error')
+      $('#login-message').show().text('登录失败')
       $('#login-btn').val('Login')
     })
 }

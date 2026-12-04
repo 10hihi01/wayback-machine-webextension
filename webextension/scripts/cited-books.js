@@ -27,7 +27,7 @@ function bookMetadata(book) {
       'author': book.metadata.creator,
       'image': 'https://archive.org/services/img/' + book.metadata.identifier,
       'link': book.metadata['identifier-access'],
-      'button_text': 'Read Book',
+      'button_text': '阅读图书',
       'button_class': 'btn btn-auto btn-blue',
       'readable': true
     }
@@ -41,7 +41,7 @@ function populateBooks(url) {
   // Gets the data for each book on the wikipedia url
   getWikipediaBooks(url).then(data => {
     $('.loader').hide()
-    if (data && data.message !== 'No ISBNs found in page' && data.status !== 'error') {
+    if (data && data.message !== '页面中未找到 ISBN' && data.status !== 'error') {
       for (let isbn of Object.keys(data)) {
         let metadata = bookMetadata(data[isbn])
         if (metadata) {
@@ -69,7 +69,7 @@ function addBook(metadata) {
     $('<p>').text(metadata.author)
   )
   let details = $('<div>').attr({ 'class': 'bottom-details' }).append(
-    metadata.image ? $('<img>').attr({ 'class': 'cover-img', 'src': metadata.image }) : $('<p>').attr({ 'class': 'cover-img' }).text('No cover available'),
+    metadata.image ? $('<img>').attr({ 'class': 'cover-img', 'src': metadata.image }) : $('<p>').attr({ 'class': 'cover-img' }).text('暂无封面'),
     $('<button>').attr({ 'class': metadata.button_class }).text(metadata.button_text).click(() => {
       openByWindowSetting(metadata.link)
     })

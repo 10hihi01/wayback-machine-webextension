@@ -25,7 +25,7 @@ function getTags() {
   }
   let not_display2 = not_display1 + ' extension'
   let not_display3 = not_display4 + ' extension'
-  let dontarray = ['view page', 'open', 'read more', not_display1, not_display2, not_display3, not_display4]
+  let dontarray = ['查看页面', 'open', '阅读更多', not_display1, not_display2, not_display3, not_display4]
 
   let new_url = hostURL + 'services/context/tagcloud?url=' + toBeUsedAsURL
   $('#loader_tagcloud').show()
@@ -106,7 +106,7 @@ function getTags() {
       } else {
         $('.wordcloud').hide()
         $('#tagcloud-not-found').show()
-        $('#message_tagcloud').text('Tags not found. Please try again later.')
+        $('#message_tagcloud').text('未找到标签，请稍后再试。')
       }
     })
 }

@@ -9,7 +9,7 @@
 function parseDate (date) {
   if (typeof date === 'string') {
     const dateObject = new Date(date)
-    if (dateObject.toDateString() !== 'Invalid Date') {
+    if (dateObject.toDateString() !== '日期无效') {
       return dateObject.toDateString()
     }
   }
@@ -45,7 +45,7 @@ function getDetails(article) {
       if (clips.status !== 'error') {
         resolve(clips)
       } else {
-        reject(new Error('Clips not found'))
+        reject(new Error('未找到相关片段'))
       }
     })
   })

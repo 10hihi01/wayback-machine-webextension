@@ -45,7 +45,7 @@ function getAnnotations(type = 'url') {
         let row = $('#row_contain-' + type)
         let item = row.clone()
         item.attr('id', 'row-' + i)
-        item.find('.date').text('Dated on ' + date)
+        item.find('.date').text('发布于 ' + date)
         item.find('.userinfo').text(user)
         const safeSource = /^https?:\/\//i.test(source) ? source : '#'
         item.find('#source-contain').append(
@@ -53,10 +53,10 @@ function getAnnotations(type = 'url') {
         )
         item.find('#text-contain').text(exactData)
         item.find('.links').append(
-          $('<button>').attr({ 'class': 'btn btn-red btn-auto' }).text('Show in Context').click(() => {
+          $('<button>').attr({ 'class': 'btn btn-red btn-auto' }).text('在原文中显示').click(() => {
             openByWindowSetting(rowData.links.incontext)
           })
-          // , $('<button>').attr({ 'class': 'btn btn-red btn-auto' }).text('Show in HTML').click(() => {
+          // , $('<button>').attr({ 'class': 'btn btn-red btn-auto' }).text('以 HTML 显示').click(() => {
           //   openByWindowSetting(rowData.links.html)
           // })
         )
@@ -73,9 +73,9 @@ function getAnnotations(type = 'url') {
     } else {
       let error_msg
       if (type === 'domain') {
-        error_msg = 'There are no annotations for the current domain.'
+        error_msg = '当前域名没有注释。'
       } else {
-        error_msg = 'There are no annotations for the current URL.'
+        error_msg = '当前 URL 没有注释。'
       }
       let row = $('#row_contain-' + type)
       let item = row.clone()

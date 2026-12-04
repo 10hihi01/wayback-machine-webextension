@@ -11,30 +11,30 @@ let searchBoxTimer
 let activeURL, activeTab
 
 const ERROR_CODE_DIC = {
-  400: 'Bad Request',
-  401: 'Unauthorized',
-  403: 'Forbidden',
-  404: 'Not Found',
-  405: 'Method Not Allowed',
-  406: 'Not Acceptable',
-  407: 'Proxy Auth Required',
-  408: 'Request Timeout',
-  410: 'Page Gone',
-  429: 'Too Many Requests',
-  451: 'Unavailable',
-  500: 'Internal Server Error',
-  502: 'Bad Gateway',
-  503: 'Service Unavailable',
-  504: 'Gateway Timeout',
-  509: 'Bandwidth Limit Exceeded',
-  520: 'Unknown Error',
-  521: 'Server Is Down',
-  522: 'Connection Timed Out',
-  523: 'Unreachable Origin',
-  524: 'Timout Occurred',
-  525: 'SSL Handshake Failed',
-  526: 'Invalid SSL Certificate',
-  999: 'Server Not Found'
+  400: '错误请求',
+  401: '未授权',
+  403: '禁止访问',
+  404: '未找到',
+  405: '方法不允许',
+  406: '不可接受',
+  407: '需要代理认证',
+  408: '请求超时',
+  410: '页面已不存在',
+  429: '请求过多',
+  451: '不可用',
+  500: '服务器内部错误',
+  502: '网关错误',
+  503: '服务不可用',
+  504: '网关超时',
+  509: '超出带宽限制',
+  520: '未知错误',
+  521: '服务器已宕机',
+  522: '连接超时',
+  523: '无法访问源站',
+  524: '发生超时',
+  525: 'SSL 握手失败',
+  526: 'SSL 证书无效',
+  999: '服务器未找到'
 }
 
 function homepage() {
@@ -49,7 +49,7 @@ function initAgreement() {
 
 // Popup tip over settings tab icon after first load.
 function showSettingsTabTip() {
-  let tt = $('<div>').append($('<p>').text('There are more great features in Settings!').attr({ 'class': 'setting-tip' }))[0].outerHTML
+  let tt = $('<div>').append($('<p>').text('设置里还有更多实用功能！').attr({ 'class': 'setting-tip' }))[0].outerHTML
   let tabItem = $('#settings-tab-btn')
   setTimeout(() => {
     tabItem.append(attachTooltip(tabItem, tt, 'top'))
@@ -90,14 +90,14 @@ function spnSystemStatus() {
   $.getJSON(hostURL + 'save/status/system', (data) => {
     let msg = ''
     if (data?.recent_captures < 100 || data?.status !== 'ok') {
-      msg = 'Save Page Now has issues right now, please try again later.'
+      msg = 'Save Page Now 目前出现问题，请稍后再试。'
     } else if (data?.recent_captures > 3000) {
-      msg = 'Save Page Now is overloaded right now, please try again later.'
+      msg = 'Save Page Now 当前负载过高，请稍后再试。'
     } else {
       if (data?.queues) {
         const sum = Object.values(data.queues).reduce((a, b) => a + b, 0)
         if (sum > 0) {
-          msg = 'Save Page Now is overloaded right now, please try again later.'
+          msg = 'Save Page Now 当前负载过高，请稍后再试。'
         }
       }
     }
@@ -109,9 +109,9 @@ function spnSystemStatus() {
         if (result && result.auth_check) {
           $.getJSON(hostURL + 'save/status/user', (data) => {
             if (data?.available - data?.processing <= 1) {
-              msg = 'You have done too many captures, please wait a few minutes and retry.'
+              msg = '你的捕获次数过多，请等待几分钟后重试。'
             } else if (data?.daily_captures >= data?.daily_captures_limit) {
-              msg = 'You have done too many captures today, please try again tomorrow.'
+              msg = '你今天的捕获次数已达上限，请明天再试。'
             }
             if (msg !== '') {
               $('#spn-system-status-msg').text(msg)
@@ -185,12 +185,12 @@ function setupSaveAction(url) {
       checkLastError()
       if (message) {
         if (message?.last_ts) {
-          $('#last-saved-msg').text('Last Saved ' + viewableTimestamp(message.last_ts)).show()
+          $('#last-saved-msg').text('上次保存：' + viewableTimestamp(message.last_ts)).show()
         } else if (message?.total === -1) {
-          $('#last-saved-msg').text('URL excluded from viewing').show()
+          $('#last-saved-msg').text('该 URL 已被排除，无法查看').show()
           $('.blocked-dim').prop('disabled', true)
         } else if (message?.error) {
-          $('#last-saved-msg').text('Wayback Machine Unavailable').show()
+          $('#last-saved-msg').text('Wayback Machine 暂不可用').show()
         } else {
           $('#last-saved-msg').hide()
         }
@@ -304,12 +304,12 @@ function social_share(eventObj) {
     } else if (id.includes('copy-link-btn') && navigator.clipboard) {
       navigator.clipboard.writeText(sharing_url).then(() => {
         let copiedMsg = $('#link-copied-msg')
-        copiedMsg.text('Copied to Clipboard').fadeIn('fast')
+        copiedMsg.text('已复制到剪贴板').fadeIn('fast')
         setTimeout(() => {
           copiedMsg.fadeOut('fast')
         }, 1500)
       }).catch(err => {
-        console.log('Not copied to clipboard: ', err)
+        console.log('复制到剪贴板失败：', err)
       })
     }
   }
@@ -338,7 +338,7 @@ function useSearchURL(flag) {
     $('#last-saved-msg').hide()
     $('#suggestion-box').text('').hide()
     $('#url-not-supported-msg, #readbook-container, #tvnews-container, #wiki-container, #fact-check-container').hide()
-    $('#using-search-msg').text('Using Search URL').show()
+    $('#using-search-msg').text('正在使用搜索 URL').show()
   } else {
     $('#using-search-msg').hide()
     // reassign activeURL
@@ -499,19 +499,19 @@ function showLoginPage(e) {
 }
 
 function showLoginFromTab(e) {
-  $('#login-label').html('Log in to the<br> Internet Archive')
+  $('#login-label').html('登录<br>Internet Archive')
   $('.back-btn').off('click').on('click', goBackToMain)
   showLoginPage(e)
 }
 
 function showLoginFromMain(e) {
-  $('#login-label').html('This feature requires logging in to the Internet Archive')
+  $('#login-label').html('此功能需要登录 Internet Archive')
   $('.back-btn').off('click').on('click', goBackToMain)
   showLoginPage(e)
 }
 
 function showLoginFromSettings(e) {
-  $('#login-label').html('This feature requires logging in to the Internet Archive')
+  $('#login-label').html('此功能需要登录 Internet Archive')
   $('.back-btn').off('click').on('click', goBackToSettings)
   showLoginPage(e)
 }
@@ -530,7 +530,7 @@ function goBackToSettings() {
   $('.back-btn').off('click').on('click', goBackToMain)
 }
 
-// Checks toolbar state if 404 or similar error set, then show 'View Archived Version' button.
+// Checks toolbar state if 404 or similar error set, then show '查看存档版本' button.
 //
 function setupViewArchived() {
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
@@ -544,7 +544,7 @@ function setupViewArchived() {
           // show msg and View Archived button for error status codes
           const statusCode = result.customData.statusCode
           const waybackUrl = result.customData.statusWaybackUrl
-          const statusText = ((statusCode < 999) ? statusCode + ' ' : '') + (ERROR_CODE_DIC[statusCode] || 'Error')
+          const statusText = ((statusCode < 999) ? statusCode + ' ' : '') + (ERROR_CODE_DIC[statusCode] || '错误')
           $('#last-saved-msg, #search-container, #spn-container').hide()
           $('#view-archived-container').show()
           $('#view-archived-msg').text(statusText)
@@ -557,7 +557,7 @@ function setupViewArchived() {
   })
 }
 
-// Displays 'Read Book' button if on Amazon Books.
+// Displays '阅读图书' button if on Amazon Books.
 // May fetch info about Amazon Books if not already cached, then update button click handler.
 //
 function setupReadBook() {
@@ -607,7 +607,7 @@ function setupReadBook() {
   })
 }
 
-// Display 'TV News Clips' button if current url is present in newshosts[]
+// Display '电视新闻片段' button if current url is present in newshosts[]
 function setupNewsClips() {
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
     if (tabs?.[0]) {
@@ -636,7 +636,7 @@ function setupNewsClips() {
   })
 }
 
-// Display 'Cited Books' & 'Cited Papers' buttons.
+// Display '引用图书' & '引用论文' buttons.
 function setupWikiButtons() {
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
     if (tabs?.[0]) {
@@ -672,7 +672,7 @@ function setupWikiButtons() {
   })
 }
 
-// Display 'Contextual Notices' button.
+// Display '背景提示' button.
 function setupFactCheck() {
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
     if (tabs && tabs[0]) {
@@ -721,8 +721,8 @@ function showUrlNotSupported(flag) {
   if (flag) {
     $('#spn-btn').addClass('flip-inside').off('click')
     $('#last-saved-msg').hide()
-    $('#url-not-supported-msg').text('URL not supported')
-    $('#spn-back-label').text('URL not supported')
+    $('#url-not-supported-msg').text('不支持该 URL')
+    $('#spn-back-label').text('不支持该 URL')
     $('.not-sup-dim').prop('disabled', true)
   } else {
     $('#spn-btn').removeClass('flip-inside').off('click').on('click', doSaveNow)
@@ -764,11 +764,11 @@ function showWaybackCount(url) {
       // set label
       let text = ''
       if (result.total === 1) {
-        text = 'Saved once.'
+        text = '已保存 1 次。'
       } else if (result.total > 1) {
-        text = 'Saved ' + result.total.toLocaleString() + ' times.'
+        text = '已保存 ' + result.total.toLocaleString() + ' times.'
       } else {
-        text = 'This page has not been archived.'
+        text = '此页面尚未存档。'
       }
       $('#wayback-count-msg').text(text)
     } else {
@@ -785,8 +785,8 @@ function showWaybackCount(url) {
 
 function clearWaybackCount() {
   $('#wayback-count-msg').html('').hide()
-  $('#oldest-btn').attr('title', 'Display the earliest archive of a URL')
-  $('#newest-btn').attr('title', 'Display the most recent archive of a URL')
+  $('#oldest-btn').attr('title', '显示该 URL 最早的存档')
+  $('#newest-btn').attr('title', '显示该 URL 最新的存档')
 }
 
 // not used right now
@@ -821,7 +821,7 @@ function showSaving(count) {
     $('#spn-front-label').text(`Archiving URL... ${count}`)
   } else if (!text.startsWith('Archiving')) {
     // only set if not already set so as to not replace archive count
-    $('#spn-front-label').text('Archiving URL...')
+    $('#spn-front-label').text('正在存档 URL…')
   }
 }
 
@@ -841,21 +841,21 @@ function setupSaveListener() {
     }
     if (message.message === 'save_success') {
       $('#save-progress-bar').hide()
-      $('#spn-front-label').text('Save successful')
-      $('#last-saved-msg').text('Last Saved ' + viewableTimestamp(message.timestamp)).show()
+      $('#spn-front-label').text('保存成功')
+      $('#last-saved-msg').text('上次保存：' + viewableTimestamp(message.timestamp)).show()
       $('#spn-btn').removeClass('flip-inside')
       setupWaybackCount()
       enableAfterSaving()
     } else if (message.message === 'save_archived') {
       // snapshot already archived within timeframe
       $('#save-progress-bar').hide()
-      $('#spn-front-label').text('Recently Saved')
+      $('#spn-front-label').text('最近已保存')
       $('#spn-btn').attr('title', message.error)
       enableAfterSaving()
     } else if (message.message === 'slow_archive_msg') {
       // the snapshot archiving process will start in some time
       $('#save-progress-bar').hide()
-      $('#spn-front-label').text('Processing')
+      $('#spn-front-label').text('处理中')
       $('#spn-btn').attr('title', message.error)
       enableAfterSaving()
       spnSystemStatus()
@@ -863,7 +863,7 @@ function setupSaveListener() {
       showSaving()
     } else if (message.message === 'save_error') {
       $('#save-progress-bar').hide()
-      $('#spn-front-label').text('Save Failed')
+      $('#spn-front-label').text('保存失败')
       $('#spn-btn').attr('title', message.error)
       enableAfterSaving()
       spnSystemStatus()

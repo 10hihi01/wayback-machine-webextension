@@ -231,20 +231,20 @@ function switchTabWindow() {
 function setupHelpDocs() {
   let docs = {
     // context tab
-    'private-mode-setting': 'Don\'t initiate automatic communications between this extension and the Internet Archive.',
-    'not-found-setting': 'If server returns a 4xx or 5xx then check the Wayback Machine for archives.',
-    'wm-count-setting': 'Show number of times the current URL has been archived in the Wayback Machine.',
-    'fact-check-setting': 'Check for contextual information from fact checking organizations and origin websites.',
-    'wiki-setting': 'Check for books and academic papers from the Internet Archive referenced in Wikipedia articles. ',
-    'amazon-setting': 'Check if books from Amazon are available from the Internet Archive.',
-    'tvnews-setting': 'Auto check for related TV News Clips while visiting selected news websites.',
+    'private-mode-setting': '不主动在本扩展与 Internet Archive 之间发起自动通信。',
+    'not-found-setting': '当服务器返回 4xx 或 5xx 时，在 Wayback Machine 中检查是否有存档。',
+    'wm-count-setting': '显示当前 URL 在 Wayback Machine 中的存档次数。',
+    'fact-check-setting': '检查来自事实核查机构和原始网站的背景信息。',
+    'wiki-setting': '检查维基百科条目中引用的 Internet Archive 图书与学术论文。',
+    'amazon-setting': '检查亚马逊图书是否在 Internet Archive 中有可借阅版本。',
+    'tvnews-setting': '访问选定的新闻网站时自动检查相关电视新闻片段。',
     // general tab
-    'auto-archive-setting': 'Archive URLs that have not previously been archived to the Wayback Machine.',
-    'auto-bookmark-setting': 'Archive when bookmarking a website, except Excluded URLs.',
-    'email-results-setting': 'Get an email report with the list of URLs you have captured.',
-    'my-archive-setting': 'Adds URL to My Web Archive when Save Page Now is selected.',
-    'notify-setting': 'Turn off all notifications.',
-    'resource-list-setting': 'Display embedded URLs archived with Save Page Now.'
+    'auto-archive-setting': '对尚未存档到 Wayback Machine 的 URL 进行存档。',
+    'auto-bookmark-setting': '收藏网站时进行存档（排除的 URL 除外）。',
+    'email-results-setting': '通过邮件接收你捕获的 URL 列表报告。',
+    'my-archive-setting': '选择“立即保存页面”时把 URL 加入我的网络存档。',
+    'notify-setting': '关闭所有通知。',
+    'resource-list-setting': '显示随“立即保存页面”一起存档的内嵌 URL。'
   }
   let labels = $('label')
   for (let i = 0; i < labels.length; i++) {

@@ -50,13 +50,13 @@ function makeEntry (data) {
   let bottom_details = $('<div>').addClass('bottom-details')
   if (data.url !== '#') {
     bottom_details.append(
-      $('<button>').attr({ 'class': 'btn btn-auto btn-blue' }).text('Read Paper').click(() => {
+      $('<button>').attr({ 'class': 'btn btn-auto btn-blue' }).text('阅读论文').click(() => {
         openByWindowSetting(data.url)
       }),
-      $('<div>').addClass('small text-muted').text('source: ' + data.source)
+      $('<div>').addClass('small text-muted').text('来源：' + data.source)
     )
   } else {
-    bottom_details.append($('<p>').text('Paper Unavailable').addClass('unavailable-label'))
+    bottom_details.append($('<p>').text('论文不可用').addClass('unavailable-label'))
   }
   paper.append(bottom_details)
   return paper
@@ -97,7 +97,7 @@ function getPapers(url) {
       if (papers && papers.status !== 'error') {
         resolve(papers)
       } else {
-        reject(new Error('Papers not found'))
+        reject(new Error('未找到论文'))
       }
     })
   })
