@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta content="text/html;charset=utf-8" http-equiv="Content-Type">
+  <meta content="utf-8" http-equiv="encoding">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css">
+  <link rel="stylesheet" type="text/css" href="css/common.css">
+  <link rel="stylesheet" type="text/css" href="css/exclude-list.css">
+  <link rel="icon" type="image/png" href="images/toolbar/toolbar-icon-archive32.png">
+  <title>排除 URL</title>
+</head>
+<body>
+  <div class="body-container">
+
+    <header>
+      <h4 id="main-title">排除 URL</h4>
+      <p id="main-info">在下方输入要从自动存档中排除的 URL 规则。</p>
+    </header>
+
+    <main>
+
+      <div class="btn-flex-block">
+        <button class="btn btn-auto btn-dark-gray" id="clear-btn">全部清除</button>
+        <button class="btn btn-auto btn-dark-gray" id="reset-btn">恢复默认值</button>
+      </div>
+
+      <div id="exclude-list-container">
+        <textarea id="exclude-list-area" class="form-control" placeholder="每行一个 URL。例如：archive.org*" autofocus></textarea>
+      </div>
+
+      <div class="btn-flex-block">
+        <div id="legend-info">使用 * 作为通配符。例如：<br>archive.org*</div>
+        <button class="btn btn-auto btn-dark-gray" id="cancel-btn">取消</button>
+        <button class="btn btn-auto btn-red" id="save-btn">保存</button>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="libs/jquery.js"></script>
+  <script src="libs/bootstrap.js"></script>
+  <script src="scripts/utils.js"></script>
+  <script src="scripts/exclude-list.js"></script>
+</body>
+</html>
