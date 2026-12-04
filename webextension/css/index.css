@@ -515,10 +515,24 @@ body {
     }
 
     #search-input,
-    .login-input {
+    .login-input,
+    #proxy-host,
+    #proxy-port {
         background-color: #222;
         border-color: #666;
         color: #ddd;
+    }
+
+    #proxy-host::placeholder,
+    #proxy-port::placeholder {
+        color: #999;
+        opacity: 1;
+    }
+
+    #proxy-host:disabled,
+    #proxy-port:disabled {
+        background-color: #2a2a2a;
+        color: #888;
     }
 
     #wayback-count-msg,
