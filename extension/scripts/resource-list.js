@@ -29,7 +29,7 @@ function showResourceData(url_name) {
         status = message.data.status
         $('#current-status').text(status_list[status])
         if ('message' in vdata) {
-          $('#message').text(vdata.message)
+          $('#message').text(localizeServiceMessage(vdata.message) || vdata.message)
           $('#message').show()
         }
         if ('resources' in vdata) {

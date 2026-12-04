@@ -713,6 +713,29 @@ function alertMsg(msg) {
   if (isFirefox) { notifyMsg(msg) } else { alert(msg) }
 }
 
+// 存档服务返回的英文提示转换为中文，未知提示返回空字符串。
+function localizeServiceMessage(msg) {
+  if (!msg) { return '' }
+  const text = String(msg)
+  const rules = [
+    [/same snapshot/i, '该时间范围内已有相同快照。'],
+    [/capture will start/i, '抓取即将开始，请稍候。'],
+    [/please try again/i, '请重试。'],
+    [/too many|rate limit|limit exceeded/i, '操作过于频繁或已达使用上限，请稍后重试。'],
+    [/not available|unavailable|service.*down/i, '存档服务暂不可用，请稍后重试。'],
+    [/timed? ?out|timeout/i, '请求超时，请重试。'],
+    [/invalid.*url|url.*invalid|url.*not valid/i, 'URL 无效。'],
+    [/log ?in|authentication|unauthorized|not logged/i, '需要登录 Internet Archive。'],
+    [/excluded/i, '该 URL 已被排除。'],
+    [/not found|404/i, '未找到存档。'],
+    [/blocked|forbidden/i, '请求被拒绝。']
+  ]
+  for (const [re, zh] of rules) {
+    if (re.test(text)) { return zh }
+  }
+  return ''
+}
+
 function checkLastError() {
   if (chrome.runtime.lastError) {
     if (chrome.runtime.lastError.message.startsWith('No tab with id:')) {

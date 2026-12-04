@@ -92,12 +92,14 @@ function savePageNow(atab, pageUrl, silent = false, options = {}, loggedInFlag =
       if (jobId) {
         if (errMsg.includes('same snapshot')) {
           // snapshot already archived within timeframe
-          chrome.runtime.sendMessage({ message: 'save_archived', error: errMsg, url: pageUrl, atab }, checkLastError)
-          if (!silent) { notifyMsg(errMsg) }
+          const archivedMsg = localizeServiceMessage(errMsg) || '该时间范围内已有相同快照。'
+          chrome.runtime.sendMessage({ message: 'save_archived', error: archivedMsg, url: pageUrl, atab }, checkLastError)
+          if (!silent) { notifyMsg(archivedMsg) }
         }
         else if (errMsg.includes('capture will start')) {
-          chrome.runtime.sendMessage({ message: 'slow_archive_msg', error: '处理中', url: pageUrl, atab }, checkLastError)
-          if (!silent) { notifyMsg(errMsg) }
+          const startingMsg = localizeServiceMessage(errMsg) || '抓取即将开始，请稍候。'
+          chrome.runtime.sendMessage({ message: 'slow_archive_msg', error: startingMsg, url: pageUrl, atab }, checkLastError)
+          if (!silent) { notifyMsg(startingMsg) }
         } else {
           // update UI
           await addToolbarState(atab, 'S')
@@ -119,8 +121,9 @@ function savePageNow(atab, pageUrl, silent = false, options = {}, loggedInFlag =
         }
       } else {
         // missing jobId error
-        chrome.runtime.sendMessage({ message: 'save_error', error: errMsg, url: pageUrl, atab }, checkLastError)
-        if (!silent) { notifyMsg('错误：' + errMsg) }
+        const failMsg = localizeServiceMessage(errMsg) || '保存失败，请稍后重试。'
+        chrome.runtime.sendMessage({ message: 'save_error', error: failMsg, url: pageUrl, atab }, checkLastError)
+        if (!silent) { notifyMsg('错误：' + failMsg) }
       }
     })
     .catch((err) => {
@@ -214,11 +217,8 @@ async function statusSuccess(atab, pageUrl, silent, data) {
   if (!silent && data?.timestamp) {
     // since not silent, saves to My Web Archive only if SPN explicitly clicked and turned on
     checkSaveToMyWebArchive(pageUrl, data.timestamp)
-    // replace message if present in result
-    let msg = '保存成功！点击查看快照。'
-    if (data?.message?.length > 0) {
-      msg = data.message
-    }
+    // 服务端返回的提示优先使用中文翻译，否则用默认中文文案
+    const msg = localizeServiceMessage(data?.message) || '保存成功！点击查看快照。'
     notifyMsg(msg, (notificationId) => {
       chrome?.notifications?.onClicked.addListener((newNotificationId) => {
         if (notificationId === newNotificationId) {
@@ -248,15 +248,16 @@ async function statusFailed(atab, pageUrl, silent, data, err) {
     }, checkLastError)
   }
   if (data?.message) {
+    const failMsg = localizeServiceMessage(data.message) || '保存失败，请稍后重试。'
     chrome.runtime.sendMessage({
       message: 'save_error',
-      error: data.message,
+      error: failMsg,
       url: pageUrl,
       atab
     }, checkLastError)
     // notify
     if (!silent) {
-      notifyMsg('错误：' + data.message, (notificationId) => {
+      notifyMsg('错误：' + failMsg, (notificationId) => {
         chrome?.notifications?.onClicked.addListener((newNotificationId) => {
           if (notificationId === newNotificationId) {
             openByWindowSetting('https://archive.org/account/login')
