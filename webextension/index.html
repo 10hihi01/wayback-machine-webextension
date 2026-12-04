@@ -291,10 +291,10 @@
           <span class="toggle">禁用通知</span>
         </div>
       </label>
-      <label class="setting-switch" for="proxy-setting">
+      <div class="setting-switch" id="proxy-setting-box">
         <input type="checkbox" class="saved-setting" id="proxy-setting">
         <div class="setting-text-box">
-          <span class="toggle">使用 HTTP 代理</span>
+          <label class="toggle" for="proxy-setting">使用 HTTP 代理</label>
           <div style="margin-top: 0.5em">
             <input type="text" id="proxy-host" class="form-control saved-setting" placeholder="地址，如 127.0.0.1"
               autocomplete="off" style="margin-bottom: 0.4em">
@@ -302,7 +302,7 @@
               max="65535" value="7890" autocomplete="off">
           </div>
         </div>
-      </label>
+      </div>
       <div class="setting-switch" id="view-setting">
         <div id="view-setting-text">功能打开方式</div>
         <input class="saved-setting" type="radio" name="view-setting-input" id="view-setting-tab" value="tab">
