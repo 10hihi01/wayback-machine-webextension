@@ -10,6 +10,7 @@
 $(function() {
   initSettings()
   setupPrivateMode()
+  setupProxySetting()
   setupSettingsChange()
   setupPanelSwitch()
   setupHelpDocs()
@@ -42,9 +43,13 @@ function restoreSettings(items) {
   $('#resource-list-setting').prop('checked', items.resource_list_setting)
   $('#notify-setting').prop('checked', items.notify_setting)
   $('#embed-popup-setting').prop('checked', items.embed_popup_setting)
+  $('#proxy-setting').prop('checked', items.proxy_setting)
+  $('#proxy-host').val(items.proxy_host || '')
+  $('#proxy-port').val(items.proxy_port || '7890')
   $(`input[name=view-setting-input][value=${items.view_setting}]`).prop('checked', true)
   // update UI
   enableEmbedPopupSetting(items.not_found_setting)
+  enableProxyFields(items.proxy_setting)
 }
 
 function saveSettings() {
@@ -69,6 +74,9 @@ function saveSettings() {
     resource_list_setting: $('#resource-list-setting').prop('checked'),
     notify_setting: $('#notify-setting').prop('checked'),
     embed_popup_setting: $('#embed-popup-setting').prop('checked'),
+    proxy_setting: $('#proxy-setting').prop('checked'),
+    proxy_host: ($('#proxy-host').val() || '').trim(),
+    proxy_port: ($('#proxy-port').val() || '').trim(),
     view_setting: $('input[name=view-setting-input]:checked').val()
   }
   chrome.storage.local.set(settings)
@@ -78,6 +86,17 @@ function saveSettings() {
 function clearSettingsOnLogout() {
   $('.clear-on-logout').prop('checked', false)
   saveSettings()
+}
+
+// 代理设置：勾选后才能填写地址和端口。
+function setupProxySetting() {
+  $('#proxy-setting').change((e) => {
+    enableProxyFields($(e.target).prop('checked'))
+  })
+}
+
+function enableProxyFields(flag) {
+  $('#proxy-host, #proxy-port').attr('disabled', !flag)
 }
 
 function setupPrivateMode() {

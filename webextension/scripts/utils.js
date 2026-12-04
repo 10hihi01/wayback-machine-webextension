@@ -832,7 +832,35 @@ function initDefaultOptions () {
     email_results_setting: false,
     my_archive_setting: false,
     view_setting: 'tab',
-    show_settings_tab_tip: true
+    show_settings_tab_tip: true,
+    /* 代理 */
+    proxy_setting: false,
+    proxy_host: '',
+    proxy_port: ''
+  })
+}
+
+// Applies the user's HTTP proxy setting to this browser profile.
+// Clears the proxy when disabled or when the address/port is invalid.
+function applyProxySetting() {
+  if (typeof chrome === 'undefined' || !chrome.proxy) { return }
+  chrome.storage.local.get(['proxy_setting', 'proxy_host', 'proxy_port'], (items) => {
+    const host = (items?.proxy_host || '').trim()
+    const port = parseInt(items?.proxy_port, 10)
+    if (items?.proxy_setting && host && port > 0 && port <= 65535) {
+      const value = {
+        mode: 'fixed_servers',
+        rules: {
+          singleProxy: { scheme: 'http', host: host, port: port },
+          bypassList: ['localhost', '127.0.0.1']
+        }
+      }
+      chrome.proxy.settings.set({ value, scope: 'regular' }, () => {
+        chrome.runtime.lastError && console.log('proxy setting error: ', chrome.runtime.lastError.message)
+      })
+    } else {
+      chrome.proxy.settings.clear({ scope: 'regular' })
+    }
   })
 }
 

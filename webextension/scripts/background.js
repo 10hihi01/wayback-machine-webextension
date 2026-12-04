@@ -406,9 +406,17 @@ chrome.storage.local.get({ agreement: false }, (settings) => {
   }
 })
 
+// Applies the HTTP proxy setting whenever the extension starts.
+applyProxySetting()
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && (changes.proxy_setting || changes.proxy_host || changes.proxy_port)) {
+    applyProxySetting()
+  }
+})
+
 // Runs whenever extension starts up, except during incognito mode.
 chrome.runtime.onStartup.addListener((details) => {
-
+  applyProxySetting()
 })
 
 // Runs when extension first installed or updated, or browser updated.

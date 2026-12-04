@@ -29,6 +29,7 @@
     "cookies",
     "contextMenus",
     "notifications",
+    "proxy",
     "storage",
     "scripting",
     "webRequest"
