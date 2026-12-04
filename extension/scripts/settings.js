@@ -264,7 +264,7 @@ function setupHelpDocs() {
     'amazon-setting': '检查亚马逊图书是否在 Internet Archive 中有可借阅版本。',
     'tvnews-setting': '访问选定的新闻网站时自动检查相关电视新闻片段。',
     // 代理
-    'proxy-setting': '开启后浏览器流量会经下方填写的 HTTP 代理转发（localhost 和 127.0.0.1 除外），关闭后恢复系统代理设置。',
+    'proxy-setting': '开启后只有本扩展访问 archive.org 和 hypothes.is 的请求会经下方填写的 HTTP 代理，其他网站仍然直连；关闭后恢复系统代理设置。',
     // general tab
     'auto-archive-setting': '对尚未存档到 Wayback Machine 的 URL 进行存档。',
     'auto-bookmark-setting': '收藏网站时进行存档（排除的 URL 除外）。',

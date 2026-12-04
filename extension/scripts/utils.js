@@ -842,21 +842,25 @@ function initDefaultOptions () {
 }
 
 // Applies the user's HTTP proxy setting to this browser profile.
+// 浏览器不提供“仅某个扩展使用代理”的 API，因此用 PAC 只把扩展自己会用到的
+// archive.org / hypothes.is 走代理，其余网站保持直连。
 // Clears the proxy when disabled or when the address/port is invalid.
 function applyProxySetting() {
   if (typeof chrome === 'undefined' || !chrome.proxy) { return }
   chrome.storage.local.get(['proxy_setting', 'proxy_host', 'proxy_port'], (items) => {
-    const host = (items?.proxy_host || '').trim()
-    const port = parseInt(items?.proxy_port, 10)
-    if (items?.proxy_setting && host && port > 0 && port <= 65535) {
-      const value = {
-        mode: 'fixed_servers',
-        rules: {
-          singleProxy: { scheme: 'http', host: host, port: port },
-          bypassList: ['localhost', '127.0.0.1']
-        }
-      }
-      chrome.proxy.settings.set({ value, scope: 'regular' }, () => {
+    const proxyHost = (items?.proxy_host || '').trim()
+    const proxyPort = parseInt(items?.proxy_port, 10)
+    if (items?.proxy_setting && proxyHost && proxyPort > 0 && proxyPort <= 65535) {
+      const pacScript = [
+        'function FindProxyForURL(url, host) {',
+        "  if (host === 'archive.org' || dnsDomainIs(host, '.archive.org') ||",
+        "      host === 'hypothes.is' || dnsDomainIs(host, '.hypothes.is')) {",
+        `    return 'PROXY ${proxyHost}:${proxyPort}; DIRECT';`,
+        '  }',
+        "  return 'DIRECT';",
+        '}'
+      ].join('\n')
+      chrome.proxy.settings.set({ value: { mode: 'pac_script', pacScript: { data: pacScript } }, scope: 'regular' }, () => {
         chrome.runtime.lastError && console.log('proxy setting error: ', chrome.runtime.lastError.message)
       })
     } else {
