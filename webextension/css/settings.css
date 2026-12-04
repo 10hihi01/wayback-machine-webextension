@@ -70,6 +70,12 @@ ul.setting-nav li {
     cursor: pointer;
 }
 
+/* 文本框显示输入光标，而不是手型 */
+.setting-switch input[type=text],
+.setting-switch input[type=number] {
+    cursor: text;
+}
+
 .setting-switch input[type=checkbox] {
     margin: 3px 7px 0 3px;
     float: left;
